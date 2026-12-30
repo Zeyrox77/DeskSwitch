@@ -1,0 +1,17 @@
+# Windows metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.lnk
+
+# Temporary & test artifacts
+*.tmp
+*.log
+*.download.*
+tmp/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
