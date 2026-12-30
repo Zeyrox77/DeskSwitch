@@ -904,6 +904,8 @@ function Invoke-DeskSwitch {
             Bios        = $wantBios
             IsInstalled = ($null -ne $manifest)
             Busy        = $false
+            Pending     = @()
+            Timer       = $null
         }
 
         $ctrl['TxtDesktopPath'].Text = $targetDesktop
@@ -1042,36 +1044,51 @@ function Invoke-DeskSwitch {
 
             Update-HeroIcons
 
-            if ($pending.Count -gt 0) {
+            $state.Pending = $pending
+
+            if ($state.Pending.Count -gt 0) {
                 # Poll completed downloads on the UI thread to avoid PS 5.1 runspace errors in async callbacks
-                $timer = New-Object System.Windows.Threading.DispatcherTimer
-                $timer.Interval = [TimeSpan]::FromMilliseconds(60)
-                $timer.Add_Tick({
+                $state.Timer = New-Object System.Windows.Threading.DispatcherTimer
+                $state.Timer.Interval = [TimeSpan]::FromMilliseconds(60)
+                $state.Timer.Add_Tick({
                     $remaining = 0
-                    foreach ($item in $pending) {
+                    foreach ($item in $state.Pending) {
                         if ($item.Done) { continue }
                         if ($item.Task.IsCompleted) {
                             $item.Done = $true
                             try {
-                                if (-not $item.Task.IsFaulted -and -not $item.Task.IsCanceled -and $item.Task.Result.Length -gt 0) {
-                                    $bmp = New-BitmapFromBytes $item.Task.Result
-                                    $thumbCache[$item.Key] = $bmp
-                                    $item.Img.Source = $bmp
-                                    Update-HeroIcons
+                                if (-not $item.Task.IsFaulted -and -not $item.Task.IsCanceled) {
+                                    $bytes = $item.Task.Result
+                                    if ($null -ne $bytes -and $bytes.Length -gt 0) {
+                                        $bmp = New-BitmapFromBytes $bytes
+                                        $thumbCache[$item.Key] = $bmp
+                                        $item.Img.Source = $bmp
+                                        Update-HeroIcons
+                                    }
                                 }
                             }
                             catch {}
-                            finally { $item.Client.Dispose() }
+                            finally {
+                                if ($null -ne $item.Client) {
+                                    $item.Client.Dispose()
+                                    $item.Client = $null
+                                }
+                            }
                         }
                         else { $remaining++ }
                     }
-                    if ($remaining -eq 0) { $timer.Stop() }
+                    if ($remaining -eq 0 -and $null -ne $state.Timer) { $state.Timer.Stop() }
                 })
                 $window.Add_Closed({
-                    $timer.Stop()
-                    foreach ($item in $pending) { $item.Client.Dispose() }
+                    if ($null -ne $state.Timer) { $state.Timer.Stop() }
+                    foreach ($item in $state.Pending) {
+                        if ($null -ne $item.Client) {
+                            $item.Client.Dispose()
+                            $item.Client = $null
+                        }
+                    }
                 })
-                $timer.Start()
+                $state.Timer.Start()
             }
         }
 
