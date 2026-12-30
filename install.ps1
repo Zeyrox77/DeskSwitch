@@ -652,47 +652,49 @@ function Invoke-DeskSwitch {
                     </Border.Background>
                 </Border>
 
-                <Grid x:Name="HeaderBar" Grid.Row="0" Margin="26,20,20,18" Background="Transparent">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
+                <Border x:Name="HeaderBar" Grid.Row="0" Background="Transparent" Padding="26,20,20,18" CornerRadius="18,18,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                    <Border Grid.Column="0" Width="42" Height="42" CornerRadius="12" Background="{StaticResource LogoBgBrush}" VerticalAlignment="Center" Margin="0,0,14,0">
-                        <Canvas Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <Path Stroke="#FFFFFF" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Data="M 16.5,7.2 A 7.2,7.2 0 1 1 7.5,7.2"/>
-                            <Line X1="12" Y1="4.2" X2="12" Y2="11.2" Stroke="#FFFFFF" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-                        </Canvas>
-                    </Border>
-
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="DeskSwitch" FontSize="21" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
-                            <Border Margin="10,2,0,0" Padding="7,2" CornerRadius="6" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" VerticalAlignment="Center">
-                                <TextBlock Text="v1.0" FontSize="10.5" FontWeight="SemiBold" Foreground="#7DD3FC"/>
-                            </Border>
-                        </StackPanel>
-                        <TextBlock Text="Desktop shortcuts for Shutdown &amp; BIOS/UEFI Restart" FontSize="12.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
-                    </StackPanel>
-
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border x:Name="FirmwareBadge" Margin="0,0,12,0" Padding="11,5" CornerRadius="12" Background="#0F2622" BorderBrush="#145345" BorderThickness="1" VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Ellipse x:Name="FirmwareDot" Width="7" Height="7" Fill="#10B981" Margin="0,0,7,0" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="FirmwareText" Text="UEFI Ready" FontSize="11.5" FontWeight="SemiBold" Foreground="#6EE7B7" VerticalAlignment="Center"/>
-                            </StackPanel>
+                        <Border Grid.Column="0" Width="42" Height="42" CornerRadius="12" Background="{StaticResource LogoBgBrush}" VerticalAlignment="Center" Margin="0,0,14,0">
+                            <Canvas Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Stroke="#FFFFFF" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Data="M 16.5,7.2 A 7.2,7.2 0 1 1 7.5,7.2"/>
+                                <Line X1="12" Y1="4.2" X2="12" Y2="11.2" Stroke="#FFFFFF" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            </Canvas>
                         </Border>
-                        <Button x:Name="BtnMin" Style="{StaticResource IconBtnStyle}" ToolTip="Minimize" Margin="0,0,4,0">
-                            <Line X1="0" Y1="0" X2="11" Y2="0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-                        </Button>
-                        <Button x:Name="BtnHeaderClose" Style="{StaticResource CloseBtnStyle}" ToolTip="Close">
-                            <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                  Data="M 0,0 L 10,10 M 10,0 L 0,10"/>
-                        </Button>
-                    </StackPanel>
-                </Grid>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="DeskSwitch" FontSize="21" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                                <Border Margin="10,2,0,0" Padding="7,2" CornerRadius="6" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" VerticalAlignment="Center">
+                                    <TextBlock Text="v1.0" FontSize="10.5" FontWeight="SemiBold" Foreground="#7DD3FC"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="Desktop shortcuts for Shutdown &amp; BIOS/UEFI Restart" FontSize="12.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="FirmwareBadge" Margin="0,0,12,0" Padding="11,5" CornerRadius="12" Background="#0F2622" BorderBrush="#145345" BorderThickness="1" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse x:Name="FirmwareDot" Width="7" Height="7" Fill="#10B981" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="FirmwareText" Text="UEFI Ready" FontSize="11.5" FontWeight="SemiBold" Foreground="#6EE7B7" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Button x:Name="BtnMin" Style="{StaticResource IconBtnStyle}" ToolTip="Minimize" Margin="0,0,4,0">
+                                <Line X1="0" Y1="0" X2="11" Y2="0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            </Button>
+                            <Button x:Name="BtnHeaderClose" Style="{StaticResource CloseBtnStyle}" ToolTip="Close">
+                                <Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Data="M 0,0 L 10,10 M 10,0 L 0,10"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
 
                 <Rectangle Grid.Row="1" Fill="#1E293B"/>
 
@@ -722,7 +724,7 @@ function Invoke-DeskSwitch {
                                             </Border>
                                         </StackPanel>
                                         <Border x:Name="CheckShutdown" Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Right" Background="#F43F5E" BorderBrush="#FB7185" BorderThickness="1">
-                                            <Path x:Name="CheckMarkShutdown" Stroke="#FFFFFF" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 6,11.2 L 10,15 L 16.2,7.5" Width="22" Height="22"/>
+                                            <Path x:Name="CheckMarkShutdown" Stroke="#FFFFFF" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M 0,4.2 L 3.4,7.6 L 9.8,0" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="None"/>
                                         </Border>
                                     </Grid>
                                     <TextBlock Text="Shut down PC immediately" FontSize="12.5" Foreground="#CBD5E1" Margin="0,5,0,0"/>
@@ -750,7 +752,7 @@ function Invoke-DeskSwitch {
                                             </Border>
                                         </StackPanel>
                                         <Border x:Name="CheckBios" Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Right" Background="#0EA5E9" BorderBrush="#38BDF8" BorderThickness="1">
-                                            <Path x:Name="CheckMarkBios" Stroke="#FFFFFF" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 6,11.2 L 10,15 L 16.2,7.5" Width="22" Height="22"/>
+                                            <Path x:Name="CheckMarkBios" Stroke="#FFFFFF" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M 0,4.2 L 3.4,7.6 L 9.8,0" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="None"/>
                                         </Border>
                                     </Grid>
                                     <TextBlock Text="Restart into BIOS/UEFI setup" FontSize="12.5" Foreground="#CBD5E1" Margin="0,5,0,0"/>
